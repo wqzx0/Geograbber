@@ -1,61 +1,85 @@
+"""Read-only, privacy-conscious inspection of GeoGrabber SQLite databases."""
+
+import argparse
+from contextlib import closing
+import json
+from pathlib import Path
 import sqlite3
 import sys
 
-db_path = r"C:\Users\644aa\Downloads\MainScan-31.08.25.db"
 
-try:
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-    
-    # Get all tables
-    cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
-    tables = cursor.fetchall()
-    
-    print("=" * 60)
-    print("DATABASE STRUCTURE ANALYSIS")
-    print("=" * 60)
-    print(f"\nDatabase: {db_path}")
-    print(f"\nTables found: {len(tables)}")
-    print("-" * 60)
-    
-    for table in tables:
-        table_name = table[0]
-        print(f"\n### Table: {table_name}")
-        
-        # Get column info
-        cursor.execute(f"PRAGMA table_info({table_name});")
-        columns = cursor.fetchall()
-        
-        print(f"Columns ({len(columns)}):")
-        for col in columns:
-            col_id, col_name, col_type, not_null, default, pk = col
-            print(f"  - {col_name} ({col_type}){' [PRIMARY KEY]' if pk else ''}{' [NOT NULL]' if not_null else ''}")
-        
-        # Get row count
-        cursor.execute(f"SELECT COUNT(*) FROM {table_name};")
-        count = cursor.fetchone()[0]
-        print(f"\nRow count: {count}")
-        
-        # Show sample data (first 3 rows)
-        if count > 0:
-            cursor.execute(f"SELECT * FROM {table_name} LIMIT 3;")
-            sample_rows = cursor.fetchall()
-            print(f"\nSample data (first {min(3, count)} rows):")
-            for i, row in enumerate(sample_rows, 1):
-                print(f"\n  Row {i}:")
-                for col_idx, col_info in enumerate(columns):
-                    col_name = col_info[1]
-                    value = row[col_idx]
-                    # Truncate long values
-                    if isinstance(value, str) and len(value) > 50:
-                        value = value[:50] + "..."
-                    print(f"    {col_name}: {value}")
-        
-        print("-" * 60)
-    
-    conn.close()
-    print("\nAnalysis complete!")
-    
-except Exception as e:
-    print(f"Error: {e}")
-    sys.exit(1)
+def quote_identifier(value):
+    """Quote SQLite identifiers discovered from the database schema."""
+    return '"' + value.replace('"', '""') + '"'
+
+
+def analyze(path):
+    path = Path(path).expanduser().resolve(strict=True)
+    if not path.is_file():
+        raise ValueError("Database path must be a file")
+
+    # Read-only mode prevents accidental modification or file creation.
+    uri = path.as_uri() + "?mode=ro"
+    tables = []
+    with closing(sqlite3.connect(uri, uri=True, timeout=5)) as conn:
+        conn.execute("PRAGMA query_only=ON")
+        conn.execute("PRAGMA trusted_schema=OFF")
+        names = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' "
+            "AND name NOT LIKE 'sqlite_%' ORDER BY name"
+        ).fetchall()
+        for (name,) in names:
+            quoted = quote_identifier(name)
+            columns = conn.execute(f"PRAGMA table_info({quoted})").fetchall()
+            count = conn.execute(f"SELECT COUNT(*) FROM {quoted}").fetchone()[0]
+            tables.append({
+                "name": name,
+                "row_count": count,
+                "columns": [
+                    {
+                        "name": column[1],
+                        "type": column[2],
+                        "not_null": bool(column[3]),
+                        "primary_key_order": column[5],
+                    }
+                    for column in columns
+                ],
+            })
+    # Never include raw observations, coordinates, or device identifiers.
+    return {"table_count": len(tables), "tables": tables}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Inspect a local, authorized SQLite database without exposing its records."
+    )
+    parser.add_argument("database", type=Path, help="Path to an existing SQLite database")
+    parser.add_argument("--json", action="store_true", help="Print a machine-readable report")
+    args = parser.parse_args(argv)
+    try:
+        report = analyze(args.database)
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=True))
+    else:
+        print("GEOGRABBER | DATABASE STRUCTURE")
+        print(f"Tables found: {report['table_count']}")
+        for table in report["tables"]:
+            print(f"\n{table['name']} — {table['row_count']} row(s)")
+            for column in table["columns"]:
+                flags = []
+                if column["primary_key_order"]:
+                    flags.append("PRIMARY KEY")
+                if column["not_null"]:
+                    flags.append("NOT NULL")
+                suffix = f" [{', '.join(flags)}]" if flags else ""
+                print(f"  {column['name']} ({column['type'] or 'UNSPECIFIED'}){suffix}")
+        print("\nAnalysis complete. No row contents exported.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
