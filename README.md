@@ -6,7 +6,9 @@
 ![Status](https://img.shields.io/badge/status-Active-success)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/arn-c0de/Android-WIFI-BT_geograbber)
 
-**[Documentation](docs/)** · **[Database Combiner Guide](docs/quickstart/database_combiner_quickstart.md)** · **[Map Viewer Guide](docs/quickstart/map_viewer_quickstart.md)** · **[Project Structure](PROJECT_STRUCTURE.md)** · **[Detailed Structure](docs/project-structure/PROJECT_STRUCTURE.md)** · **[Changelog](CHANGELOG.md)** · **[Contributing](CONTRIBUTING.md)** · **[Security](SECURITY.md)** · **[Code of Conduct](CODE_OF_CONDUCT.md)**
+> **WQZX community fork** — based on [arn-c0de/Geograbber](https://github.com/arn-c0de/Geograbber). This fork focuses on maintainability, privacy-conscious database inspection, and authorized wireless analysis. The original authors and non-commercial license remain credited.
+
+**[Documentation](docs/)** · **[Database Combiner Guide](docs/quickstart/database_combiner_quickstart.md)** · **[Map Viewer Guide](docs/quickstart/map_viewer_quickstart.md)** · **[Detailed Structure](docs/project-structure/PROJECT_STRUCTURE.md)** · **[Changelog](CHANGELOG.md)** · **[Contributing](CONTRIBUTING.md)** · **[Security](SECURITY.md)** · **[Code of Conduct](CODE_OF_CONDUCT.md)**
 
 ## [Project Website](https://arn-c0de.github.io/Geograbber)
 
@@ -245,7 +247,7 @@ The screenshot above demonstrates the main scanning interface, live network list
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/arn-c0de/Geograbber.git
+git clone https://github.com/wqzx0/Geograbber.git
 cd Geograbber
 
 # 2. Open in Android Studio
@@ -338,6 +340,18 @@ Tap "Show Map" → Visualize collected data on interactive map
 ## Python Tools
 
 The project includes Python scripts for advanced data analysis and visualization:
+
+### Read-only Database Inspector
+
+Inspect the schema and row counts of an existing, authorized SQLite database without exposing saved observations or changing the database. Supports plain SQLite files; encrypted SQLCipher files still require the appropriate upstream tooling.
+
+```bash
+cd Python
+python analyze_db.py "path/to/database.db"
+python analyze_db.py "path/to/database.db" --json
+```
+
+Run the included tests with `python -m unittest -v test_analyze_db` from the `Python` directory.
 
 ### Database Combiner
 
