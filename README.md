@@ -561,3 +561,16 @@ This project is licensed under a **Non-Commercial License**. See **[LICENSE](LIC
 This software is provided "as is" without warranty of any kind. Use at
 
 ---
+
+
+## Development Roadmap
+
+- [x] Improve database inspection
+- [x] Add JSON report support
+- [x] Add automated tests
+- [ ] Redesign Android interface
+- [ ] Redesign Python GUI
+- [ ] Improve SQLCipher compatibility
+- [ ] Optimize performance
+- [ ] Improve privacy and security
+
