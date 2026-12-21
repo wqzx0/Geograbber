@@ -1,9 +1,16 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.WIFIGEOGRABBER" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Base.Theme.WIFIGEOGRABBER" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#3D3D3D</item>
+        <item name="colorPrimaryVariant">#27272A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#52525B</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#18181B</item>
+        <item name="android:windowBackground">@color/wqzx_background</item>
+        <item name="android:statusBarColor">#141416</item>
+        <item name="android:navigationBarColor">#141416</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
-
     <style name="Theme.WIFIGEOGRABBER" parent="Base.Theme.WIFIGEOGRABBER" />
 </resources>

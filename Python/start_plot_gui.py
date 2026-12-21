@@ -28,7 +28,7 @@ def calculate_sha256_checksum(file_path):
     try:
         with open(file_path, "rb") as f:
             # Read file in chunks to handle large files
-            for byte_block in iter(lambda: f.read(4096), b""):
+            for byte_block in iter(lambda: f.read(1024 * 1024), b""):
                 sha256_hash.update(byte_block)
         return sha256_hash.hexdigest()
     except Exception as e:
@@ -1051,10 +1051,10 @@ def create_wifi_map(device_data, db_filename, db_path=None):
     ">
         <h4 style="margin: 0 0 10px 0; font-size: 14px;">Marker Control</h4>
         <button onclick="resetAllMarkers()" style="margin: 2px; padding: 6px 12px; font-size: 12px; background: #ff6b6b; color: white; border: none; border-radius: 3px; cursor: pointer;">Reset Markers</button>
-        <button onclick="saveAllMarkers()" style="margin: 2px; padding: 6px 12px; font-size: 12px; background: #4ecdc4; color: white; border: none; border-radius: 3px; cursor: pointer;">Save Positions</button>
-        <button onclick="debugMarkers()" style="margin: 2px; padding: 6px 12px; font-size: 12px; background: #9b59b6; color: white; border: none; border-radius: 3px; cursor: pointer;">Debug Markers</button>
+        <button onclick="saveAllMarkers()" style="margin: 2px; padding: 6px 12px; font-size: 12px; background: #3D3D3D; color: white; border: none; border-radius: 3px; cursor: pointer;">Save Positions</button>
+        <button onclick="debugMarkers()" style="margin: 2px; padding: 6px 12px; font-size: 12px; background: #52525B; color: white; border: none; border-radius: 3px; cursor: pointer;">Debug Markers</button>
         <br>
-        <button onclick="toggleBluetoothMode()" style="margin: 5px 2px 2px 2px; padding: 6px 12px; font-size: 12px; background: #6c5ce7; color: white; border: none; border-radius: 3px; cursor: pointer;" id="bluetooth-mode-btn">BT-Proximity: Known Only</button>
+        <button onclick="toggleBluetoothMode()" style="margin: 5px 2px 2px 2px; padding: 6px 12px; font-size: 12px; background: #3F3F46; color: white; border: none; border-radius: 3px; cursor: pointer;" id="bluetooth-mode-btn">BT-Proximity: Known Only</button>
         <div id="save-status" style="font-size: 11px; margin: 5px 0; min-height: 20px;"></div>
 
         <hr style="margin: 10px 0;">
@@ -1336,7 +1336,7 @@ def create_wifi_map(device_data, db_filename, db_path=None):
         if (bluetoothMode === 'known') {
             bluetoothMode = 'all';
             button.textContent = 'BT-Proximity: All';
-            button.style.background = '#74b9ff';
+            button.style.background = '#52525B';
         } else if (bluetoothMode === 'all') {
             bluetoothMode = 'none';
             button.textContent = 'BT-Proximity: None';
@@ -1344,7 +1344,7 @@ def create_wifi_map(device_data, db_filename, db_path=None):
         } else {
             bluetoothMode = 'known';
             button.textContent = 'BT-Proximity: Known Only';
-            button.style.background = '#6c5ce7';
+            button.style.background = '#3F3F46';
         }
 
         // If a device is highlighted, update the display
@@ -2340,22 +2340,17 @@ def main():
         map_path = temp_file.name
         temp_file.close()
 
-        # Save map
-        device_map.save(map_path)
-
-        print(f"Map has been created: {map_path}")
-        print("Opening map in browser...")
-
-        # Open map in browser
-        webbrowser.open('file://' + os.path.realpath(map_path))
-
-        input("Press Enter to exit...")
-
-        # Delete temporary file
         try:
-            os.unlink(map_path)
-        except:
-            pass
+            device_map.save(map_path)
+            print("Opening map in browser. Map data may contain sensitive observations.")
+            from pathlib import Path
+            webbrowser.open(Path(map_path).resolve().as_uri())
+            input("Press Enter to exit...")
+        finally:
+            try:
+                os.unlink(map_path)
+            except OSError:
+                print("Warning: temporary map file could not be removed.")
 
 if __name__ == "__main__":
     main()

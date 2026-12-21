@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title">
+<title id="title">GeoGrabber — WQZX community fork</title>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern></defs>
+<rect x="1" y="1" width="1278" height="318" rx="14" fill="#111113" stroke="#3f3f46" stroke-width="2"/>
+<rect x="2" y="2" width="1276" height="316" rx="13" fill="url(#grid)"/>
+<g fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="1050" cy="160" r="115" opacity=".27"/><circle cx="1050" cy="160" r="85" opacity=".4"/><circle cx="1050" cy="160" r="55" opacity=".65"/><path d="M935 160h230M1050 45v230" opacity=".3"/><circle cx="1050" cy="160" r="7" fill="#fafafa"/><path d="M1050 160l82-81" stroke="#fafafa" stroke-width="3"/><circle cx="1096" cy="115" r="5" fill="#d4d4d8"/></g>
+<g font-family="DejaVu Sans,Arial,sans-serif"><text x="64" y="137" font-weight="800" font-size="76" fill="#fafafa">GeoGrabber</text><text x="68" y="183" font-size="22" letter-spacing="3" fill="#a1a1aa">WIRELESS SECURITY &amp; ANALYSIS</text><path d="M68 210H775" stroke="#3f3f46"/><text x="68" y="253" font-family="DejaVu Sans Mono,monospace" font-size="22" fill="#d4d4d8">WQZX COMMUNITY FORK</text></g></svg>

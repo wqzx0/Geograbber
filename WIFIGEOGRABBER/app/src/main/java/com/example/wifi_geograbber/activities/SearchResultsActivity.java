@@ -1,7 +1,6 @@
 package com.example.wifi_geograbber.activities;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -73,17 +72,8 @@ public class SearchResultsActivity extends AppCompatActivity {
                 type, name, device.address, signal, vendor, location));
         }
 
+        // Use the active theme's text color for list rows.
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, 
-            android.R.layout.simple_list_item_1, resultStrings);
-        
-        // Set custom text appearance to ensure visibility on white background
-        TextView textView = new TextView(this);
-        textView.setTextColor(Color.BLACK);
-        textView.setTextSize(16);
-        textView.setPadding(16, 16, 16, 16);
-        
-        // Use custom adapter with proper text color
-        adapter = new ArrayAdapter<>(this, 
             android.R.layout.simple_list_item_1, 
             android.R.id.text1, 
             resultStrings) {
@@ -91,7 +81,7 @@ public class SearchResultsActivity extends AppCompatActivity {
             public View getView(int position, View convertView, ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
                 TextView textView = view.findViewById(android.R.id.text1);
-                textView.setTextColor(Color.BLACK);
+                textView.setTextColor(getColor(R.color.wqzx_text));
                 textView.setTextSize(16);
                 return view;
             }

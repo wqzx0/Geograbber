@@ -31,7 +31,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+        android:theme="@style/Theme.WIFIGEOGRABBER">
         <activity android:name=".MainActivity" 
             android:exported="true"
             android:screenOrientation="portrait"
@@ -47,7 +47,7 @@
         <activity android:name=".activities.DatabaseUnlockActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+            android:theme="@style/Theme.WIFIGEOGRABBER"
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden"/>
         
@@ -55,14 +55,14 @@
         <activity android:name=".activities.MapActivity" 
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+            android:theme="@style/Theme.WIFIGEOGRABBER"
             android:configChanges="orientation|screenSize|keyboardHidden"/>
         
         <!-- Search Results Activity -->
         <activity android:name=".activities.SearchResultsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+            android:theme="@style/Theme.WIFIGEOGRABBER"
             android:configChanges="orientation|screenSize|keyboardHidden"/>
         
         <service android:name=".ScanService" 

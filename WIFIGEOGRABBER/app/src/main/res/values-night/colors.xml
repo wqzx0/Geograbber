@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wqzx_background">#111113</color>
+    <color name="wqzx_surface">#18181B</color>
+    <color name="wqzx_card">#27272A</color>
+    <color name="wqzx_text">#FAFAFA</color>
+    <color name="wqzx_muted">#A1A1AA</color>
+    <color name="wqzx_border">#3F3F46</color>
+    <color name="wqzx_button">#3D3D3D</color>
+    <color name="wqzx_button_active">#5F5F63</color>
+</resources>

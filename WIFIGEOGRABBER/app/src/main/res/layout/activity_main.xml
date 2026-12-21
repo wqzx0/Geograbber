@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="@color/wqzx_background">
 
 
     <TextView
@@ -31,9 +32,9 @@
         android:layout_height="wrap_content"
         android:text="Active: 0 WiFi, 0 BT | Total: 0 WiFi, 0 BT"
         android:textSize="12sp"
-        android:textColor="#666666"
+        android:textColor="@color/wqzx_muted"
         android:padding="4dp"
-        android:background="#F0F0F0"
+        android:background="@color/wqzx_card"
         android:layout_marginBottom="4dp"/>
     
     <TextView
@@ -42,9 +43,9 @@
         android:layout_height="wrap_content"
         android:text="🔓 Database: Not Encrypted"
         android:textSize="11sp"
-        android:textColor="#888888"
+        android:textColor="@color/wqzx_muted"
         android:padding="4dp"
-        android:background="#FAFAFA"
+        android:background="@color/wqzx_card"
         android:layout_marginBottom="4dp"
         android:visibility="gone"/>
 
@@ -60,10 +61,10 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:layout_weight="1"
-                android:backgroundTint="#0A0A2A"
+                android:backgroundTint="@color/wqzx_button"
                 android:text="@string/wifi_start"
                 android:textColor="#FFFFFF"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
         <Button
             android:id="@+id/bluetooth_toggle_button"
@@ -73,7 +74,7 @@
             android:text="@string/bt_off"
             android:textSize="10sp"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#0A0A2A"
+            android:backgroundTint="@color/wqzx_button"
             android:layout_margin="2dp"/>
 
         <Button
@@ -84,7 +85,7 @@
             android:text="@string/show_data"
             android:textSize="10sp"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#0A0A2A"
+            android:backgroundTint="@color/wqzx_button"
             android:layout_margin="2dp"/>
 
         <Button
@@ -95,7 +96,7 @@
             android:text="@string/more"
             android:textSize="10sp"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#0A0A2A"
+            android:backgroundTint="@color/wqzx_button"
             android:layout_margin="2dp"/>
 
     </LinearLayout>
@@ -115,7 +116,7 @@
             android:layout_weight="1"
             android:text="@string/show_map"
             android:textSize="12sp"
-            android:backgroundTint="#0A0A2A"
+            android:backgroundTint="@color/wqzx_button"
             android:textColor="#FFFFFF"
             android:layout_margin="2dp"/>
 
@@ -138,7 +139,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#E0E0E0"
+        android:backgroundTint="@color/wqzx_card"
         android:paddingTop="8dp"
         android:paddingBottom="4dp"
         android:text="@string/debug_log"
@@ -147,13 +148,13 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/export_log_button"
-        android:layout_width="72dp"
-        android:layout_height="35dp"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
         android:layout_gravity="end"
         android:layout_marginTop="4dp"
         android:text="@string/export_log_button"
         android:textColor="#FFFFFF"
-        app:backgroundTint="#1A237E" />
+        app:backgroundTint="@color/wqzx_button" />
 
     <ScrollView
         android:id="@+id/logcat_scrollview"
@@ -169,9 +170,9 @@
             android:fontFamily="monospace"
             android:padding="4dp"
             android:text="@string/logcat_placeholder"
-            android:textColor="#00FF00"
+            android:textColor="#D4D4D8"
             android:textIsSelectable="true"
-            android:textSize="10sp" />
+            android:textSize="11sp" />
 
     </ScrollView>
 

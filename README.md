@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="images/wqzx-geograbber.svg" alt="GeoGrabber — WQZX community fork" width="100%"/>
+</div>
+
 ![Android](https://img.shields.io/badge/Android-6.0%2B-green)
 ![Platform](https://img.shields.io/badge/platform-Android-lightblue)
 ![Language](https://img.shields.io/badge/language-Java-orange)
@@ -339,6 +343,8 @@ Tap "Show Map" → Visualize collected data on interactive map
 
 ## Python Tools
 
+**Fork update:** neutral desktop styling, safer key handling and larger checksum chunks. Coordinate updates during database merging are opt-in. SQLCipher requires an installed compatible driver and the correct database key; the Android login passphrase may differ from the derived SQLCipher key.
+
 The project includes Python scripts for advanced data analysis and visualization:
 
 ### Read-only Database Inspector
@@ -508,7 +514,7 @@ CREATE TABLE device_data (
 
 **Data Security:**
 - All data is stored locally on your device
-- No data is transmitted to external servers
+- Local records can contain sensitive device identifiers and location data. Online map tiles and external map resources may contact third-party services; review your privacy requirements before opening maps.
 - You have full control over your collected data
 - Database can be encrypted (implement as needed)
 
@@ -540,7 +546,7 @@ CREATE TABLE device_data (
 - Background scanning may stop on low battery
 - Network density affects scan speed
 
-**[View Detailed Structure](PROJECT_STRUCTURE.md)** – Complete file tree, database schema, and technical details
+**[View Detailed Structure](docs/project-structure/PROJECT_STRUCTURE.md)** – Complete file tree, database schema, and technical details
 
 ---
 
@@ -558,4 +564,4 @@ This project is licensed under a **Non-Commercial License**. See **[LICENSE](LIC
 
 ## Disclaimer
 
-This software is provided "as is" without warranty of any kind. Use at
+This software is provided "as is" without warranty of any kind. Use at your own risk and only for authorized analysis.

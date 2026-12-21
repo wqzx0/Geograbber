@@ -31,21 +31,21 @@ class DatabaseCombiner:
     def setup_gui(self):
         """Creates the GUI for database merging"""
         self.root = tk.Tk()
-        self.root.title("WiFi/Bluetooth Database Combiner")
+        self.root.title("GeoGrabber | Database Combiner")
         self.root.geometry("800x600")
         self.root.resizable(True, True)
 
         # Dark Mode Colors
         self.colors = {
-            'bg': '#1e1e1e',
-            'fg': '#e0e0e0',
-            'bg_dark': '#2b2b2b',
-            'bg_lighter': '#3c3c3c',
-            'accent': '#0d7377',
-            'accent_hover': '#14a098',
+            'bg': '#111113',
+            'fg': '#E4E4E7',
+            'bg_dark': '#18181B',
+            'bg_lighter': '#27272A',
+            'accent': '#3D3D3D',
+            'accent_hover': '#52525B',
             'text': '#ffffff',
-            'text_muted': '#a0a0a0',
-            'border': '#404040'
+            'text_muted': '#A1A1AA',
+            'border': '#3F3F46'
         }
 
         # Configure root background
@@ -58,7 +58,7 @@ class DatabaseCombiner:
         style.configure('TFrame', background=self.colors['bg'])
         style.configure('TLabel', background=self.colors['bg'], foreground=self.colors['fg'])
         style.configure('TButton', background=self.colors['accent'], foreground=self.colors['text'],
-                       borderwidth=1, focuscolor='none', relief='flat')
+                       padding=(10, 7), borderwidth=1, focuscolor='none', relief='flat')
         style.map('TButton', background=[('active', self.colors['accent_hover'])])
         style.configure('TCheckbutton', background=self.colors['bg'], foreground=self.colors['fg'])
         style.configure('TEntry', fieldbackground=self.colors['bg_lighter'], foreground=self.colors['text'],
@@ -69,12 +69,12 @@ class DatabaseCombiner:
         style.configure('TProgressbar', background=self.colors['accent'], troughcolor=self.colors['bg_dark'])
 
         # Main frame
-        main_frame = ttk.Frame(self.root, padding="10")
+        main_frame = ttk.Frame(self.root, padding="20")
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
         
         # Title
-        title_label = ttk.Label(main_frame, text="Database Merge",
-                               font=("Arial", 16, "bold"))
+        title_label = ttk.Label(main_frame, text="GeoGrabber / Database Merge",
+                               font=("TkDefaultFont", 18, "bold"))
         title_label.grid(row=0, column=0, columnspan=3, pady=(0, 20))
         
         # Main Database Section
@@ -129,7 +129,7 @@ class DatabaseCombiner:
         ttk.Checkbutton(options_frame, text="Prefer better signal strength",
                        variable=self.signal_priority_var).grid(row=1, column=0, sticky=tk.W, pady=(0, 5))
 
-        self.coordinate_update_var = tk.BooleanVar(value=True)
+        self.coordinate_update_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(options_frame, text="Update coordinates with better signal",
                        variable=self.coordinate_update_var).grid(row=2, column=0, sticky=tk.W, pady=(0, 5))
         
@@ -485,7 +485,7 @@ class DatabaseCombiner:
         try:
             with open(file_path, "rb") as f:
                 # Read file in chunks to handle large files
-                for byte_block in iter(lambda: f.read(4096), b""):
+                for byte_block in iter(lambda: f.read(1024 * 1024), b""):
                     sha256_hash.update(byte_block)
             return sha256_hash.hexdigest()
         except Exception as e:

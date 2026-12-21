@@ -3,14 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#f5f5f5">
+    android:background="@color/wqzx_background">
 
     <!-- Toolbar with back button and title -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="#0A0A2A"
+        android:background="@color/wqzx_button"
         android:padding="12dp"
         android:gravity="center_vertical">
 
@@ -21,7 +21,7 @@
             android:text="←"
             android:textSize="18sp"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#1a1a3a"
+            android:backgroundTint="#52525B"
             android:paddingHorizontal="16dp"/>
 
         <TextView
@@ -40,7 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="#e0e0e0"
+        android:background="@color/wqzx_card"
         android:padding="8dp">
 
         <EditText
@@ -49,8 +49,8 @@
             android:layout_height="40dp"
             android:layout_weight="1"
             android:hint="Search query"
-            android:textColor="#000000"
-            android:background="@android:drawable/editbox_background"
+            android:textColor="@color/wqzx_text"
+            android:background="@color/wqzx_surface"
             android:padding="8dp"
             android:inputType="text"
             android:enabled="false"/>
@@ -61,7 +61,7 @@
             android:layout_height="40dp"
             android:text="Show All on Map"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#0A0A2A"
+            android:backgroundTint="@color/wqzx_button"
             android:layout_marginStart="8dp"
             android:paddingHorizontal="12dp"/>
     </LinearLayout>
@@ -72,18 +72,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="0 results found"
-        android:textColor="#666666"
+        android:textColor="@color/wqzx_muted"
         android:textSize="14sp"
         android:padding="12dp"
-        android:background="#ffffff"/>
+        android:background="@color/wqzx_surface"/>
 
     <!-- Results list -->
     <ListView
         android:id="@+id/results_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:divider="@android:color/darker_gray"
+        android:divider="@color/wqzx_border"
         android:dividerHeight="1dp"
-        android:background="#ffffff"/>
+        android:background="@color/wqzx_surface"/>
 
 </LinearLayout>

@@ -620,10 +620,10 @@ public class MainActivity extends com.example.wifi_geograbber.activities.main.Ma
         if (toggleScanButton != null) {
             if (isScanning) {
                 toggleScanButton.setText("Stop Scanning");
-                toggleScanButton.setBackgroundColor(android.graphics.Color.RED);
+                toggleScanButton.setBackgroundColor(getColor(R.color.wqzx_button_active));
             } else {
                 toggleScanButton.setText("Start Scanning");
-                toggleScanButton.setBackgroundColor(android.graphics.Color.GREEN);
+                toggleScanButton.setBackgroundColor(getColor(R.color.wqzx_button));
             }
         }
     }
@@ -632,10 +632,10 @@ public class MainActivity extends com.example.wifi_geograbber.activities.main.Ma
         if (bluetoothToggleButton != null) {
             if (isBluetoothScanningEnabled) {
                 bluetoothToggleButton.setText("BT: ON");
-                bluetoothToggleButton.setBackgroundColor(android.graphics.Color.BLUE);
+                bluetoothToggleButton.setBackgroundColor(getColor(R.color.wqzx_button_active));
             } else {
                 bluetoothToggleButton.setText("BT: OFF");
-                bluetoothToggleButton.setBackgroundColor(android.graphics.Color.GRAY);
+                bluetoothToggleButton.setBackgroundColor(getColor(R.color.wqzx_button));
             }
         }
     }

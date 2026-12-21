@@ -5,6 +5,7 @@ Compatible with Android SQLCipher implementation
 import sqlite3
 import hashlib
 import base64
+import re
 from pathlib import Path
 
 # Try multiple SQLCipher libraries for better Windows compatibility
@@ -41,6 +42,15 @@ except ImportError:
         print("=" * 60)
 
 
+def sqlcipher_key_statement(key):
+    """Build a SQLCipher key statement for a user-supplied password or raw key."""
+    if not isinstance(key, str) or not key or "\x00" in key:
+        raise ValueError("A non-empty key without NUL characters is required")
+    if re.fullmatch(r"[0-9a-fA-F]{64}", key):
+        return "PRAGMA key = \"x'" + key + "'\""
+    return "PRAGMA key = '" + key.replace("'", "''") + "'"
+
+
 class DatabaseEncryption:
     """Handles encrypted and unencrypted SQLite databases"""
     
@@ -66,22 +76,26 @@ class DatabaseEncryption:
     
     def derive_key_from_passphrase(self, passphrase):
         """
-        Derive database key from passphrase using PBKDF2
-        Compatible with Android EncryptionManager implementation
+        Use caller-supplied SQLCipher key material.
+        An Android app passphrase may differ from its derived database key.
         """
-        # This should match the Android implementation's salt
-        # For now, we'll use the passphrase directly as SQLCipher key
-        # In production, you'd need to extract the salt from Android's secure storage
+        # Android-derived keys require the original authorized key material.
+        # Do not silently guess or derive a key without the necessary parameters.
         return passphrase
     
     def connect_unencrypted(self):
         """Connect to unencrypted SQLite database"""
         try:
+            if not Path(self.db_path).is_file():
+                raise FileNotFoundError("Database file does not exist")
+            self.close()
             self.conn = sqlite3.connect(self.db_path)
+            self.conn.execute("SELECT count(*) FROM sqlite_master").fetchone()
             self.is_encrypted = False
             return True
         except Exception as e:
-            print(f"Error connecting to unencrypted database: {e}")
+            print("Unable to open the existing SQLite database.")
+            self.close()
             return False
     
     def connect_encrypted(self, passphrase):
@@ -99,14 +113,12 @@ class DatabaseEncryption:
             return False
         
         try:
-            # Derive key from passphrase
+            if not Path(self.db_path).is_file():
+                raise FileNotFoundError("Database file does not exist")
+            self.close()
             key = self.derive_key_from_passphrase(passphrase)
-            
-            # Connect to encrypted database
             self.conn = sqlcipher.connect(self.db_path)
-            
-            # Set the key (this is the critical step)
-            self.conn.execute(f"PRAGMA key = '{key}'")
+            self.conn.execute(sqlcipher_key_statement(key))
             
             # Verify the key is correct by trying to access the database
             cursor = self.conn.cursor()
@@ -114,12 +126,11 @@ class DatabaseEncryption:
             cursor.fetchone()
             
             self.is_encrypted = True
-            self.passphrase = passphrase
             print(f"✓ Successfully opened encrypted database")
             return True
             
         except Exception as e:
-            print(f"Error connecting to encrypted database: {e}")
+            print("Unable to unlock the database. Check the key, format and SQLCipher version.")
             if self.conn:
                 self.conn.close()
                 self.conn = None
@@ -152,6 +163,7 @@ class DatabaseEncryption:
         if self.conn:
             self.conn.close()
             self.conn = None
+        self.passphrase = None
     
     def __enter__(self):
         """Context manager entry"""
@@ -239,7 +251,8 @@ def test_database_connection(db_path, passphrase=None):
         
         # Count records
         for table in tables:
-            cursor.execute(f"SELECT COUNT(*) FROM {table}")
+            quoted_table = '"' + table.replace('"', '""') + '"'
+            cursor.execute(f"SELECT COUNT(*) FROM {quoted_table}")
             count = cursor.fetchone()[0]
             print(f"  - {table}: {count} records")
         
@@ -258,14 +271,14 @@ if __name__ == "__main__":
         db_path = sys.argv[1]
         passphrase = None
         
-        if len(sys.argv) > 2:
-            passphrase = sys.argv[2]
-        else:
-            # Check if encrypted
-            db_enc = DatabaseEncryption(db_path)
-            if db_enc.is_database_encrypted():
-                passphrase = prompt_for_passphrase()
+        # Prompt rather than accepting secrets in shell history or process arguments.
+        if len(sys.argv) != 2:
+            print("Usage: python database_encryption.py <database_path>")
+            sys.exit(2)
+        db_enc = DatabaseEncryption(db_path)
+        if db_enc.is_database_encrypted():
+            passphrase = prompt_for_passphrase()
         
         test_database_connection(db_path, passphrase)
     else:
-        print("Usage: python database_encryption.py <database_path> [passphrase]")
+        print("Usage: python database_encryption.py <database_path>")

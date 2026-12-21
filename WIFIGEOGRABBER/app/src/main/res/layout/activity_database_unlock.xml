@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0d1117"
+    android:background="#111113"
     android:fillViewport="true">
 
     <LinearLayout
@@ -29,7 +29,7 @@
             android:text="Unlock Database"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#c9d1d9"
+            android:textColor="#FAFAFA"
             android:layout_marginBottom="16dp" />
 
         <!-- Subtitle -->
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:text="Your scan data is encrypted"
             android:textSize="16sp"
-            android:textColor="#8b949e"
+            android:textColor="#A1A1AA"
             android:layout_marginBottom="32dp" />
 
         <!-- Biometric Section -->
@@ -59,7 +59,7 @@
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:src="@android:drawable/ic_secure"
-                android:tint="#58a6ff"
+                android:tint="#D4D4D8"
                 android:layout_marginBottom="16dp"
                 android:contentDescription="Fingerprint Icon" />
 
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:text="Touch sensor to unlock"
                 android:textSize="14sp"
-                android:textColor="#8b949e"
+                android:textColor="#A1A1AA"
                 android:gravity="center"
                 android:layout_marginBottom="16dp" />
 
@@ -80,7 +80,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Use Passphrase Instead"
-                android:textColor="#58a6ff"
+                android:textColor="#D4D4D8"
                 android:background="@android:color/transparent"
                 android:textAllCaps="false"
                 android:onClick="showPassphraseUnlock" />
@@ -102,7 +102,7 @@
                 android:layout_height="wrap_content"
                 android:text="Enter Passphrase"
                 android:textSize="14sp"
-                android:textColor="#8b949e"
+                android:textColor="#A1A1AA"
                 android:layout_marginBottom="8dp" />
 
             <EditText
@@ -111,8 +111,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Passphrase"
                 android:inputType="textPassword"
-                android:textColor="#c9d1d9"
-                android:textColorHint="#6e7681"
+                android:textColor="#FAFAFA"
+                android:textColorHint="#A1A1AA"
                 android:background="@drawable/input_background"
                 android:padding="16dp"
                 android:layout_marginBottom="16dp"
@@ -127,7 +127,7 @@
                 android:textColor="#ffffff"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                app:backgroundTint="#1A237E"
+                app:backgroundTint="#3D3D3D"
                 android:padding="16dp"
                 android:layout_marginBottom="16dp" />
 
@@ -137,7 +137,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="🔒 Use Fingerprint"
-                android:textColor="#58a6ff"
+                android:textColor="#D4D4D8"
                 android:background="@android:color/transparent"
                 android:textAllCaps="false"
                 android:layout_gravity="center"
@@ -162,7 +162,7 @@
             android:layout_height="wrap_content"
             android:text="Forgot your passphrase? You'll need to reset the database."
             android:textSize="12sp"
-            android:textColor="#6e7681"
+            android:textColor="#A1A1AA"
             android:gravity="center"
             android:layout_marginTop="24dp" />
 

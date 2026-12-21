@@ -101,11 +101,7 @@ class Config:
     def __repr__(self):
         """String representation (with masked secrets)"""
         def mask_secret(value):
-            if value and len(value) > 8:
-                return f"{value[:4]}...{value[-4:]}"
-            elif value:
-                return "***"
-            return None
+            return "[configured]" if value else None
         
         return f"""Config(
     DB_NAME={self.DB_NAME},

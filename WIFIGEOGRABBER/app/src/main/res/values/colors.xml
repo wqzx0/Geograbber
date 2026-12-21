@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="wqzx_background">#FAFAFA</color>
+    <color name="wqzx_surface">#FFFFFF</color>
+    <color name="wqzx_card">#F1F1F3</color>
+    <color name="wqzx_text">#18181B</color>
+    <color name="wqzx_muted">#52525B</color>
+    <color name="wqzx_border">#D4D4D8</color>
+    <color name="wqzx_button">#3D3D3D</color>
+    <color name="wqzx_button_active">#5F5F63</color>
 </resources>
